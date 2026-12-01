@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/b.png">
+    <title>Past Works | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <canvas id="particle-canvas"></canvas>
+    <header class="site-header">
+        <div class="site-title">Portfolio</div>
+        <div class="nav-left">
+            <button onclick="location.href='index.html'">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span class="btn-text">Back</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="page active">
+        <h1>Past Works</h1>
+
+        <div class="work-section">
+            <h2>WiiリモコンのPC操作機能</h2>
+            <p>Wiiリモコンの加速度・IRセンサーの値</p>
+            <ul>
+                <li>使用技術：C# / Unity / WiimoteLib / UDP通信</li>
+            </ul>
+        </div>
+
+        <hr style="border-color: rgba(0, 247, 255, 0.3); margin: 40px 0;">
+
+        <div class="work-section">
+            <h2>3Dキャラクターモデリング</h2>
+            <div class="image-frame" style="margin: 15px 0;">
+                <img src="images/blender.png" alt="3Dキャラクターモデリング">
+            </div>
+            <p>Blenderを使用して制作したオリジナル3Dキャラクターモデルです。</p>
+            <ul>
+                <li>使用ツール：Blender</li>
+            </ul>
+        </div>
+
+        <hr style="border-color: rgba(0, 247, 255, 0.3); margin: 40px 0;">
+
+        <div class="work-section">
+            <h2>その他の開発アプリ・ツール</h2>
+            <ul>
+                <li><strong>書籍の管理ツール</strong></li>
+                <li><strong>ブラウザベース画像エディタ</strong>：HTML5 CanvasとJavaScriptのみで構築した範囲選択モザイク・フリーハンド描画・Undo/Redo対応ツール</li>
+                <li><strong>その他</strong>：githubに上げています</li>
+            </ul>
+        </div>
+    </section>
+
+    <script type="module" src="script.js"></script>
+</body>
+
+</html>

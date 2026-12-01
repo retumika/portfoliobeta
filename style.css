@@ -1,3 +1,8 @@
+:root {
+    --main-cyan: #00f7ff;
+    --main-cyan-glow: rgba(0, 247, 255, 0.8);
+}
+
 body {
 
     color-scheme: light dark;
@@ -32,7 +37,7 @@ button {
 }
 
 button:hover {
-    color: #00fff2;
+    color: var(--main-cyan);
 }
 
 a {
@@ -41,22 +46,23 @@ a {
 }
 
 a:hover .fa-brands {
-    color: #48f6fc;
+    color: var(--main-cyan);
 }
 
 h1 {
-
-    color: #00f7ff;
+    color: var(--main-cyan);
 }
 
 ul li {
     list-style: none;
     margin-bottom: 10px;
 }
+
 .site-title {
     font-size: 2.5rem;
-    color: #00f7ff;
+    color: var(--main-cyan);
 }
+
 .nav-left button {
     display: inline-flex;
     align-items: center;
@@ -66,7 +72,7 @@ ul li {
 
 .nav-left button:hover {
     transform: translateY(-5px) scale(1.1);
-    filter: drop-shadow(0 0 10px rgba(0, 247, 255, 0.8));
+    filter: drop-shadow(0 0 10px var(--main-cyan-glow));
 }
 
 .syshack-link {
@@ -79,7 +85,7 @@ ul li {
 .syshack-thumb {
     width: 300px;
     border-radius: 8px;
-    border: 2px solid #00f7ff;
+    border: 2px solid var(--main-cyan);
     transition: .3s;
 }
 
@@ -91,12 +97,12 @@ ul li {
 
 .syshack-link:hover .syshack-thumb {
     transform: scale(1.1);
-    box-shadow: 0 0 15px #00f7ff;
+    box-shadow: 0 0 15px var(--main-cyan);
 }
 
 .syshack-link:hover p {
-    color: #00fff2;
-    text-shadow: 0 0 10px #00fff2;
+    color: var(--main-cyan);
+    text-shadow: 0 0 10px var(--main-cyan);
 }
 
 .fa-brands {
@@ -125,11 +131,10 @@ ul li {
 }
 
 #works a:hover {
-    color: #00fff2;
+    color: var(--main-cyan);
     transform: translateY(-10px) scale(1.1); 
-    filter: drop-shadow(0 0 20px rgba(0, 247, 255, 0.8));
+    filter: drop-shadow(0 0 20px var(--main-cyan-glow));
 }
-
 
 .skill-icon-main {
     width: 400px;
@@ -170,7 +175,7 @@ ul li {
     aspect-ratio: 16 / 9;
     border-radius: 12px;
     overflow: hidden;
-    border: 2px solid #00f7ff;
+    border: 2px solid var(--main-cyan);
     transition: .4s ease;
 }
 
@@ -186,36 +191,37 @@ ul li {
     font-size: 1rem;
     transition: .4s ease;
 }
-
 .microspot-link {
-    display: inline-block;
+    display: block;
+    width: fit-content;
+    margin: 20px 0;
+    color: #ffffff;
     text-align: left;
-    color: #fff;
-    margin-top: 20px;
-    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s, color 0.3s;
 }
 
 .microspot-link img {
-    width: 50%;
-    min-width: 250px;
+    width: 320px;
+    max-width: 100%;
     border-radius: 12px;
-    border: 2px solid #00f7ff;
-    margin-bottom: 10px;
+    border: 2px solid var(--main-cyan);
+    transition: .3s;
 }
 
 .microspot-link p {
     font-size: 1.2rem;
-    margin: 0;
+    margin-top: 10px;
+    transition: .3s;
 }
 
-.microspot-link:hover {
-    color: #00fff2;
-    transform: translateY(-10px) scale(1.05);
-    filter: drop-shadow(0 0 20px rgba(0, 247, 255, 0.8));
+.microspot-link:hover img {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--main-cyan);
 }
 
-
-
+.microspot-link:hover p {
+    color: var(--main-cyan);
+    text-shadow: 0 0 10px var(--main-cyan);
+}
 #particle-canvas {
     position: fixed;
     top: 0;
