@@ -8,6 +8,7 @@ export default defineConfig({
                 main: resolve(__dirname, 'index.html'),
                 admin: resolve(__dirname, 'admin.html'),
                 syshack: resolve(__dirname, 'syshack2026.html'),
+                pastworks: resolve(__dirname, 'pastworks.html'),
             },
         },
     },
