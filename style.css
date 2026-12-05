@@ -4,7 +4,6 @@
 }
 
 body {
-
     color-scheme: light dark;
     background-color: light-dark(#fff, #000);
     color: light-dark(#000, #fff);
@@ -75,32 +74,33 @@ ul li {
     filter: drop-shadow(0 0 10px var(--main-cyan-glow));
 }
 
-.syshack-link {
+.project-link {
+    display: block;
     width: fit-content;
     margin: 20px 0; 
     color: #ffffff;
     text-align: left; 
 }
 
-.syshack-thumb {
+.project-thumb {
     width: 300px;
-    border-radius: 8px;
+    border-radius: 12px;
     border: 2px solid var(--main-cyan);
     transition: .3s;
 }
 
-.syshack-link p {
+.project-link p {
     font-size: 1.2rem;
     margin-top: 10px;
     transition: .3s;
 }
 
-.syshack-link:hover .syshack-thumb {
-    transform: scale(1.1);
+.project-link:hover .project-thumb {
+    transform: scale(1.05);
     box-shadow: 0 0 15px var(--main-cyan);
 }
 
-.syshack-link:hover p {
+.project-link:hover p {
     color: var(--main-cyan);
     text-shadow: 0 0 10px var(--main-cyan);
 }
@@ -195,6 +195,7 @@ ul li {
     font-size: 1rem;
     transition: .4s ease;
 }
+
 .microspot-link {
     display: block;
     width: fit-content;
@@ -226,6 +227,7 @@ ul li {
     color: var(--main-cyan);
     text-shadow: 0 0 10px var(--main-cyan);
 }
+
 #particle-canvas {
     position: fixed;
     top: 0;
@@ -270,7 +272,6 @@ ul li {
 }
 
 @media (max-width: 1400px) {
-    
     header {
         flex-direction: column;
         padding: 20px;
@@ -316,9 +317,9 @@ ul li {
     }
 
     .nav-left {
-        
         display: flex;
         justify-content: space-around;
         width: 100%;
     }
 }
+
