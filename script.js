@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getFirestore, collection, getDocs, query, orderBy } from "firebase/firestore";
+import { getFirestore, collection, getDocs, query, orderBy, limit } from "firebase/firestore";
 
 const firebaseConfig = {
     apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -14,16 +14,22 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 const sanitizer = (text) => {
-    return text.replace(/&/g,"&amp;")
+    return String(text ?? "")
+               .replace(/&/g,"&amp;")
                .replace(/</g,"&lt;")
                .replace(/>/g,"&gt;")
-               .replace(/"/g,"&quot;");
+               .replace(/"/g,"&quot;")
+               .replace(/'/g,"&#39;");
 }
 
+let newsLoaded = false;
+
 async function loadNews() {
+    if (newsLoaded) return;
     const newsList = document.getElementById('diary-list');
+    if (!newsList) return;
     try {
-        const q = query(collection(db, "diaries"), orderBy("date", "desc"));
+        const q = query(collection(db, "diaries"), orderBy("date", "desc"), limit(5));
         const querySnapshot = await getDocs(q);
 
         let html = "";
@@ -38,6 +44,7 @@ async function loadNews() {
     `;
         });
         newsList.innerHTML = html || "<p>お知らせはありません。</p>";
+        newsLoaded = true;
     } catch (e) {
         console.error("Firebase読み込みエラー:", e);
         newsList.innerHTML = "<p>データの取得に失敗しました。</p>";
@@ -47,11 +54,10 @@ async function loadNews() {
 
 const canvas = document.getElementById('particle-canvas');
 const ctx = canvas.getContext('2d');
-
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 canvas.width = window.innerWidth;
 canvas.height = window.innerHeight;
-
 
 let particlesArray;
 
@@ -60,10 +66,12 @@ class Particle {
         this.x = Math.random() * canvas.width;
         this.y = Math.random() * canvas.height;
         this.size = Math.random() * 20 + 10;
+        this.speedX = Math.random() * 1 - 0.5;
         this.speedY = Math.random() * 1 - 0.5;
     }
 
     update() {
+        this.x += this.speedX;
         this.y += this.speedY;
 
         if (this.x > canvas.width || this.x < 0) {
@@ -77,7 +85,7 @@ class Particle {
     draw() {
         ctx.fillStyle = 'rgba(0, 247, 255, 0.5)';
         ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); 
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
         ctx.fill();
     }
 }
@@ -85,7 +93,7 @@ class Particle {
 
 function init() {
     particlesArray = [];
-    let numberOfParticles = 20;
+    let numberOfParticles = window.innerWidth < 800 ? 8 : 20;
     for (let i = 0; i < numberOfParticles; i++) {
         particlesArray.push(new Particle());
     }
@@ -94,7 +102,6 @@ function init() {
 
 function animate() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-
 
     for (let i = 0; i < particlesArray.length; i++) {
         particlesArray[i].update();
@@ -108,10 +115,19 @@ window.addEventListener('resize', function() {
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
     init();
+    if (prefersReducedMotion) {
+        // 動きを減らす設定では1フレームだけ描く
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particlesArray.forEach((p) => p.draw());
+    }
 });
 
 init();
-animate();
+if (prefersReducedMotion) {
+    particlesArray.forEach((p) => p.draw());
+} else {
+    animate();
+}
 
 
 window.showPage = function (pageId) {
