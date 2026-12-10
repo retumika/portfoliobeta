@@ -5,17 +5,21 @@
 }
 
 :root {
-    --main-cyan: #00f7ff;
-    --main-cyan-glow: rgba(0, 247, 255, 0.8);
-    --header-bg: rgba(0, 72, 143, 0.9);
-    --page-bg: rgba(2, 82, 187, 0.75);
-    --text-on-dark: #fff;
+    --main-cyan: #8fe3ff;
+    --main-cyan-glow: rgba(143, 227, 255, 0.8);
+    --ice-100: #e6f7ff;
+    --ice-300: #aee9ff;
+    --header-bg: rgba(8, 32, 64, 0.55);
+    --page-bg: rgba(174, 233, 255, 0.13);
+    --glass-border: rgba(255, 255, 255, 0.38);
+    --glass-shadow: 0 18px 50px rgba(0, 10, 30, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    --text-on-dark: #eaf9ff;
 }
 
 body {
-    color-scheme: light dark;
-    background-color: light-dark(#fff, #000);
-    color: light-dark(#000, #fff);
+    color-scheme: dark;
+    background: linear-gradient(180deg, #06182e 0%, #0a2f57 55%, #0e4a7a 100%) fixed;
+    color: var(--text-on-dark);
     font-family: "Hiragino Kaku Gothic ProN", "Hiragino Sans",
         "Noto Sans JP", "Yu Gothic", Meiryo, sans-serif;
     font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
@@ -25,6 +29,9 @@ body {
 
 header {
     background-color: var(--header-bg);
+    -webkit-backdrop-filter: blur(14px) saturate(150%);
+    backdrop-filter: blur(14px) saturate(150%);
+    border-bottom: 1px solid var(--glass-border);
     padding: 20px;
     display: flex;
     justify-content: space-between;
@@ -119,7 +126,7 @@ ul li {
     max-width: 100%;
     height: auto;
     border-radius: 12px;
-    border: 2px solid var(--main-cyan);
+    border: 1px solid rgba(174, 233, 255, 0.65);
     transition: .3s;
 }
 
@@ -146,9 +153,12 @@ ul li {
 .page {
     display: none;
     padding: 50px;
-    border: 2px solid #000;
+    border: 1px solid var(--glass-border);
     background-color: var(--page-bg);
-    border-radius: 10px;
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    backdrop-filter: blur(16px) saturate(150%);
+    box-shadow: var(--glass-shadow);
+    border-radius: 18px;
     max-width: 800px;
     width: calc(100% - 32px);
     margin: 40px auto;
@@ -198,8 +208,8 @@ ul li {
     width: 260px;
     height: 260px;
     max-width: 100%;
-    border: 2px solid #000;
-    border-radius: 10px;
+    border: 1px solid var(--glass-border);
+    border-radius: 14px;
     object-fit: cover;
 }
 
@@ -223,7 +233,7 @@ ul li {
     aspect-ratio: 16 / 9;
     border-radius: 12px;
     overflow: hidden;
-    border: 2px solid var(--main-cyan);
+    border: 1px solid rgba(174, 233, 255, 0.65);
     transition: .4s ease;
 }
 
